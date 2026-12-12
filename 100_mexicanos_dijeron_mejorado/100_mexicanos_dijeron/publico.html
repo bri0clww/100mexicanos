@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>100 Mexicanos Dijeron — Pantalla pública</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/publico.css">
+</head>
+<body>
+  <div class="focos" aria-hidden="true"></div>
+
+  <div id="activar-sonido" class="activar-sonido">
+    <div class="activar-sonido__caja">
+      <div class="activar-sonido__logo">100 <span>MEXICANOS</span> DIJERON</div>
+      <p>Haz clic abajo para encender el audio del estudio y sincronizar el tablero.</p>
+      <button class="boton" data-accion="activarSonido">🔊 Activar sonido y comenzar</button>
+    </div>
+  </div>
+
+  <div id="destello-error" class="destello-error" aria-hidden="true"></div>
+
+  <main id="escenario" class="escenario">
+
+    <!-- Antes de que el presentador inicie la partida -->
+    <section id="vista-configuracion" class="vista vista--centrada">
+      <div class="espera__marco">
+        <div class="espera__subtitulo">★ EN VIVO DESDE EL ESTUDIO ★</div>
+        <h1 class="titulo">100 <span>Mexicanos</span> Dijeron</h1>
+        <div class="espera__pulso"></div>
+        <p class="espera__texto">Esperando al presentador para iniciar…</p>
+      </div>
+    </section>
+
+    <!-- Rondas normales -->
+    <section id="vista-ronda" class="vista">
+      <div class="barra-ronda">
+        <div id="etiqueta-ronda" class="etiqueta-ronda"></div>
+        <div id="categoria-ronda" class="categoria-ronda"></div>
+      </div>
+
+      <div class="marcador">
+        <div id="equipo-0" class="equipo equipo--azul">
+          <div class="equipo__insignia" id="insignia-0">TURNO</div>
+          <div id="nombre-0" class="equipo__nombre"></div>
+          <div id="puntos-0" class="equipo__puntos">0</div>
+        </div>
+
+        <div class="banco">
+          <span class="banco__etiqueta">BANCO EN JUEGO</span>
+          <span id="banco" class="banco__valor">0</span>
+        </div>
+
+        <div id="equipo-1" class="equipo equipo--rojo">
+          <div class="equipo__insignia" id="insignia-1">TURNO</div>
+          <div id="nombre-1" class="equipo__nombre"></div>
+          <div id="puntos-1" class="equipo__puntos">0</div>
+        </div>
+      </div>
+
+      <div id="pregunta" class="pregunta"></div>
+
+      <div class="tablero-marco">
+        <div id="respuestas" class="respuestas"></div>
+      </div>
+
+      <div class="pie-ronda">
+        <div id="errores" class="errores"></div>
+        <div id="mensaje" class="mensaje"></div>
+      </div>
+    </section>
+
+    <!-- Ronda final (Dinero Rápido) -->
+    <section id="vista-final" class="vista">
+      <div class="barra-ronda">
+        <div class="etiqueta-ronda">⚡ RONDA FINAL · DINERO RÁPIDO ⚡</div>
+        <div id="final-meta" class="categoria-ronda">META: 200 PUNTOS</div>
+      </div>
+
+      <div class="final__cabecera">
+        <div id="cronometro" class="cronometro">00:30</div>
+        <div class="final__marcador">
+          <span class="final__marcador-etiqueta">ACUMULADO</span>
+          <span id="final-total" class="final__marcador-valor">0</span>
+        </div>
+      </div>
+
+      <div id="final-pregunta" class="pregunta"></div>
+      <div class="tablero-marco">
+        <div id="final-lista" class="final__lista"></div>
+      </div>
+    </section>
+
+    <!-- Resultado -->
+    <section id="vista-fin" class="vista vista--centrada">
+      <div class="etiqueta-ronda">🏆 ¡FIN DEL CONCURSO! 🏆</div>
+      <div id="ganador" class="ganador"></div>
+      <div class="resultado">
+        <div class="resultado__tarjeta resultado__tarjeta--azul">
+          <span id="fin-nombre-0"></span>
+          <strong id="fin-puntos-0"></strong>
+        </div>
+        <div class="resultado__tarjeta resultado__tarjeta--rojo">
+          <span id="fin-nombre-1"></span>
+          <strong id="fin-puntos-1"></strong>
+        </div>
+      </div>
+      <div id="fin-final" class="resultado__final"></div>
+    </section>
+
+  </main>
+
+  <p class="sugerencia">Teclas: <strong>F</strong> pantalla completa · <strong>A</strong> buzzer azul · <strong>L</strong> buzzer rojo</p>
+
+  <script src="js/nucleo/config.js"></script>
+  <script src="js/nucleo/utilidades.js"></script>
+  <script src="js/nucleo/sincronizacion.js"></script>
+  <script src="js/nucleo/sonido.js"></script>
+  <script src="js/publico/vistas.js"></script>
+  <script src="js/publico/publico.js"></script>
+</body>
+</html>

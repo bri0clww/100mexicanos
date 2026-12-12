@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>100 Mexicanos Dijeron — Panel del presentador</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/presentador.css">
+</head>
+<body>
+
+  <!-- ============ Barra superior ============ -->
+  <header class="barra">
+    <div class="barra__titulo">100 <span>Mexicanos</span> dijeron · Consola del presentador</div>
+
+    <div id="conexion" class="conexion">
+      <span class="conexion__punto"></span>
+      <span id="texto-conexion">Pantalla pública desconectada</span>
+    </div>
+
+    <div class="barra__acciones">
+      <button class="boton boton--tenue boton--chico" data-accion="abrirBanco">
+        📚 Banco de preguntas (<span id="contador-preguntas">0</span>)
+      </button>
+      <button class="boton boton--azul boton--chico" data-accion="abrirPublico">
+        📺 Abrir pantalla pública
+      </button>
+    </div>
+  </header>
+
+  <main class="contenido">
+
+    <!-- ============ 1. Configuración ============ -->
+    <section id="vista-configuracion" class="vista">
+      <div class="panel configuracion">
+        <div class="configuracion__insignia">PREPARACIÓN DEL PROGRAMA</div>
+        <h2>¡Que comience el juego!</h2>
+        <p class="texto-suave">Configura los equipos, elige las preguntas o edita tu propio banco antes de salir al aire.</p>
+
+        <div class="fila">
+          <div class="tarjeta-equipo tarjeta-equipo--azul">
+            <h3>🔵 Equipo azul</h3>
+            <input id="nombre-equipo-0" class="campo" value="Los Campeones" aria-label="Nombre del equipo azul">
+          </div>
+          <div class="tarjeta-equipo tarjeta-equipo--rojo">
+            <h3>🔴 Equipo rojo</h3>
+            <input id="nombre-equipo-1" class="campo" value="Los Invencibles" aria-label="Nombre del equipo rojo">
+          </div>
+        </div>
+
+        <div class="fila separador">
+          <div>
+            <label class="etiqueta" for="categoria">Categoría a jugar</label>
+            <select id="categoria" class="campo"></select>
+          </div>
+          <div>
+            <label class="etiqueta" for="segundos-final">Segundos de la ronda final</label>
+            <input id="segundos-final" class="campo" type="number" min="15" max="120" value="30">
+          </div>
+        </div>
+
+        <div class="configuracion__resumen-banco">
+          <span>Preguntas disponibles en selección: <strong id="resumen-banco-activo">0</strong></span>
+          <button type="button" class="boton boton--tenue boton--chico" data-accion="abrirBanco">
+            ✏️ Agregar / Editar preguntas
+          </button>
+        </div>
+
+        <button class="boton boton--grande" data-accion="iniciar">INICIAR CONCURSO ▶</button>
+
+        <div id="bloque-continuar" class="separador" hidden>
+          <p class="texto-suave">Se detectó una partida en curso guardada anteriormente.</p>
+          <button class="boton boton--tenue" data-accion="continuar">Continuar partida guardada</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 2. Rondas ============ -->
+    <section id="vista-ronda" class="vista vista--cuadricula">
+
+      <!-- Marcador y turnos -->
+      <div class="columna">
+        <div class="panel">
+          <h3>Marcador y Buzzers</h3>
+
+          <div id="equipo-0" class="equipo-control equipo-control--azul">
+            <div class="equipo-control__cabecera">
+              <div id="nombre-0" class="equipo-control__nombre"></div>
+              <span class="equipo-control__tecla">Tecla A</span>
+            </div>
+            <div id="puntos-0" class="equipo-control__puntos">0</div>
+            <button id="buzzer-0" class="boton-buzzer" data-accion="buzzer" data-equipo="0">🔔 Dar turno</button>
+            <div class="fila">
+              <button class="boton boton--chico" data-accion="puntos" data-equipo="0" data-signo="1">+ Sumar</button>
+              <button class="boton boton--chico boton--rojo" data-accion="puntos" data-equipo="0" data-signo="-1">− Restar</button>
+            </div>
+          </div>
+
+          <div id="equipo-1" class="equipo-control equipo-control--rojo separador">
+            <div class="equipo-control__cabecera">
+              <div id="nombre-1" class="equipo-control__nombre"></div>
+              <span class="equipo-control__tecla">Tecla L</span>
+            </div>
+            <div id="puntos-1" class="equipo-control__puntos">0</div>
+            <button id="buzzer-1" class="boton-buzzer" data-accion="buzzer" data-equipo="1">🔔 Dar turno</button>
+            <div class="fila">
+              <button class="boton boton--chico" data-accion="puntos" data-equipo="1" data-signo="1">+ Sumar</button>
+              <button class="boton boton--chico boton--rojo" data-accion="puntos" data-equipo="1" data-signo="-1">− Restar</button>
+            </div>
+          </div>
+
+          <label class="etiqueta separador" for="ajuste">Ajuste manual de puntos</label>
+          <input id="ajuste" class="campo" type="number" min="0" value="10">
+        </div>
+      </div>
+
+      <!-- Tablero -->
+      <div class="columna">
+        <div class="panel">
+          <div class="encabezado-pregunta">
+            <span id="etiqueta-ronda"></span>
+            <span id="categoria-pregunta" class="chip-categoria"></span>
+          </div>
+          <p id="texto-pregunta" class="pregunta-actual"></p>
+
+          <div class="estado-banco">
+            <div>
+              <div class="etiqueta">Banco en juego</div>
+              <div id="banco" class="estado-banco__valor">0</div>
+            </div>
+            <div class="estado-banco__turno">
+              <div class="etiqueta">Turno actual</div>
+              <strong id="texto-turno">sin asignar</strong>
+            </div>
+            <div id="errores" class="errores"></div>
+          </div>
+
+          <div id="lista-respuestas" class="lista-respuestas"></div>
+
+          <div class="separador">
+            <label class="etiqueta" for="respuesta-manual">Buscador inteligente de respuesta (acepta sinónimos)</label>
+            <div class="fila">
+              <input id="respuesta-manual" class="campo" placeholder="Escribe lo que dijo el jugador y presiona Enter..." autocomplete="off">
+              <button class="boton boton--azul" data-accion="revelarTexto">Buscar y revelar</button>
+            </div>
+            <div id="sugerencia-coincidencia" class="sugerencia-coincidencia"></div>
+          </div>
+
+          <div id="mensaje" class="mensaje-estado"></div>
+        </div>
+      </div>
+
+      <!-- Controles de partida -->
+      <div class="columna">
+        <div id="aviso-robo" class="aviso-robo" hidden>
+          <strong id="texto-robo"></strong>
+          <p class="texto-suave">Si acierta, revela su respuesta en el tablero. Si falla, pulsa Robo fallido.</p>
+          <button class="boton boton--rojo" style="width: 100%" data-accion="error">✕ Robo fallido</button>
+        </div>
+
+        <div class="panel">
+          <h3>Control de errores y turno</h3>
+          <div class="fila">
+            <button class="boton boton--rojo" data-accion="error">✕ Strike (X)</button>
+            <button class="boton boton--tenue" data-accion="reiniciarBuzzer">Reiniciar turno</button>
+          </div>
+
+          <h3 class="separador">Entregar el banco</h3>
+          <div class="fila">
+            <button id="entregar-0" class="boton boton--azul boton--chico" data-accion="entregarBanco" data-equipo="0"></button>
+            <button id="entregar-1" class="boton boton--rojo boton--chico" data-accion="entregarBanco" data-equipo="1"></button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Avance del programa</h3>
+          <div class="fila">
+            <button class="boton boton--tenue" data-accion="siguientePregunta">Otra pregunta</button>
+            <button id="boton-siguiente-ronda" class="boton" data-accion="siguienteRonda"></button>
+          </div>
+          <div class="fila separador">
+            <button class="boton boton--tenue boton--chico" data-accion="revelarTodas">Revelar resto</button>
+            <button class="boton boton--rojo boton--chico" data-accion="terminar">Finalizar juego</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Audio y efectos de estudio</h3>
+          <div class="fila">
+            <button id="boton-musica" class="boton boton--azul boton--chico" data-accion="alternarMusica"></button>
+            <button id="boton-efectos" class="boton boton--tenue boton--chico" data-accion="alternarEfectos"></button>
+          </div>
+          <div class="fila separador">
+            <button class="boton boton--tenue boton--chico" data-accion="sonarEfecto" data-efecto="aplausos">👏 Aplausos</button>
+            <button class="boton boton--tenue boton--chico" data-accion="sonarEfecto" data-efecto="redoble">🥁 Redoble</button>
+          </div>
+          <label class="etiqueta separador" for="volumen">Volumen general</label>
+          <input id="volumen" type="range" min="0" max="100" value="35" style="width: 100%">
+
+          <p class="atajos">
+            <kbd>A</kbd> azul · <kbd>L</kbd> rojo · <kbd>1-6</kbd> revelar<br>
+            <kbd>X</kbd> strike · <kbd>Espacio</kbd> reiniciar turno
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 3. Ronda final ============ -->
+    <section id="vista-final" class="vista">
+      <div class="panel final">
+        <div class="encabezado-pregunta">
+          <span id="final-progreso"></span>
+          <span id="final-total">0 / 200 puntos</span>
+        </div>
+
+        <div class="final__superior">
+          <div id="final-cronometro" class="final__cronometro">00:30</div>
+          <div class="fila">
+            <button class="boton boton--azul" data-accion="iniciarCronometro">▶ Iniciar reloj</button>
+            <button class="boton boton--tenue" data-accion="pausarCronometro">⏸ Pausar</button>
+          </div>
+        </div>
+
+        <p id="final-pregunta" class="pregunta-actual"></p>
+
+        <div>
+          <label class="etiqueta" for="final-respuesta">Respuesta del participante</label>
+          <div class="fila">
+            <input id="final-respuesta" class="campo" placeholder="Escribe y presiona Enter..." autocomplete="off">
+            <button class="boton" data-accion="registrarFinal">Registrar</button>
+            <button class="boton boton--tenue" data-accion="pasarFinal">Pasar (0 pts)</button>
+          </div>
+        </div>
+
+        <div>
+          <h3>Asignar directamente de la encuesta</h3>
+          <div id="final-opciones" class="lista-respuestas"></div>
+        </div>
+
+        <div>
+          <h3>Respuestas registradas</h3>
+          <div id="final-resultados" class="lista-respuestas"></div>
+        </div>
+
+        <button class="boton boton--rojo" data-accion="terminar">Finalizar juego</button>
+      </div>
+    </section>
+
+    <!-- ============ 4. Fin ============ -->
+    <section id="vista-fin" class="vista">
+      <div class="panel configuracion">
+        <h2>🏆 ¡Fin del concurso!</h2>
+        <p id="resumen-fin" class="texto-suave"></p>
+        <button class="boton boton--grande" data-accion="nuevaPartida">Nueva partida</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ Modal Gestor de Banco de Preguntas ============ -->
+  <div id="modal-banco" class="modal" hidden>
+    <div class="modal__fondo" data-accion="cerrarBanco"></div>
+    <div class="modal__ventana panel" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-banco">
+      <div class="modal__cabecera">
+        <div>
+          <h2 id="titulo-modal-banco">📚 Banco de Preguntas y Respuestas</h2>
+          <p class="texto-suave">Agrega tus propias encuestas, edita respuestas o importa un archivo. Los cambios se guardan automáticamente.</p>
+        </div>
+        <button class="boton boton--tenue boton--chico" data-accion="cerrarBanco">✕ Cerrar</button>
+      </div>
+
+      <div class="modal__pestanas">
+        <button id="tab-lista" class="pestana activa" data-accion="cambiarTabBanco" data-tab="lista">
+          📋 Mis preguntas (<span id="tab-contador">0</span>)
+        </button>
+        <button id="tab-formulario" class="pestana" data-accion="cambiarTabBanco" data-tab="formulario">
+          ➕ <span id="tab-texto-form">Nueva pregunta</span>
+        </button>
+        <button id="tab-importar" class="pestana" data-accion="cambiarTabBanco" data-tab="importar">
+          ⇄ Importar / Exportar
+        </button>
+      </div>
+
+      <!-- Pestaña 1: Lista y filtros -->
+      <div id="panel-banco-lista" class="modal__cuerpo">
+        <div class="banco-herramientas">
+          <input id="filtro-busqueda-banco" class="campo" placeholder="🔍 Buscar pregunta, respuesta o categoría...">
+          <select id="filtro-categoria-banco" class="campo"></select>
+          <button class="boton boton--tenue boton--chico" data-accion="seleccionarTodasBanco" data-valor="1">Activar todas</button>
+          <button class="boton boton--tenue boton--chico" data-accion="seleccionarTodasBanco" data-valor="0">Desactivar todas</button>
+        </div>
+
+        <div id="lista-preguntas-banco" class="banco-lista"></div>
+
+        <div class="modal__pie">
+          <button class="boton boton--rojo boton--chico" data-accion="restaurarBancoDefecto">Restaurar preguntas originales</button>
+          <button class="boton" data-accion="cerrarBanco">Listo, volver al juego</button>
+        </div>
+      </div>
+
+      <!-- Pestaña 2: Formulario crear / editar -->
+      <div id="panel-banco-formulario" class="modal__cuerpo" hidden>
+        <form id="form-pregunta" class="form-pregunta">
+          <input type="hidden" id="edit-pregunta-id" value="">
+
+          <div class="fila">
+            <div>
+              <label class="etiqueta" for="form-categoria">Categoría</label>
+              <input id="form-categoria" class="campo" list="lista-categorias-datalist" placeholder="Ej. Cultura Pop, Escuela, Familia..." required>
+              <datalist id="lista-categorias-datalist"></datalist>
+            </div>
+            <div style="flex: 2">
+              <label class="etiqueta" for="form-texto">Pregunta de la encuesta</label>
+              <input id="form-texto" class="campo" placeholder="Ej. Menciona algo que llevas a la playa..." required>
+            </div>
+          </div>
+
+          <div class="form-respuestas__cabecera">
+            <span class="etiqueta">Respuestas (de mayor a menor popularidad)</span>
+            <div class="form-respuestas__acciones">
+              <span id="suma-puntos-form" class="chip-suma">Suma: 100 pts</span>
+              <button type="button" class="boton boton--tenue boton--chico" data-accion="autoAjustarPuntos">⚖️ Ajustar a 100 pts</button>
+              <button type="button" class="boton boton--azul boton--chico" data-accion="agregarFilaRespuesta">+ Fila</button>
+            </div>
+          </div>
+
+          <div id="contenedor-filas-respuestas" class="filas-respuestas-editor"></div>
+
+          <div class="modal__pie">
+            <button type="button" class="boton boton--tenue" data-accion="cancelarEdicionPregunta">Cancelar</button>
+            <button type="submit" class="boton">💾 Guardar pregunta en el banco</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Pestaña 3: Importar / Exportar -->
+      <div id="panel-banco-importar" class="modal__cuerpo" hidden>
+        <div class="importar-grid">
+          <div class="tarjeta-importar">
+            <h3>📤 Exportar banco actual</h3>
+            <p class="texto-suave">Descarga todas tus preguntas y respuestas en un archivo JSON para respaldarlas o compartirlas.</p>
+            <div class="fila">
+              <button class="boton boton--azul" data-accion="exportarJSON">Descargar JSON</button>
+              <button class="boton boton--tenue" data-accion="copiarJSON">Copiar al portapapeles</button>
+            </div>
+          </div>
+
+          <div class="tarjeta-importar">
+            <h3>📥 Importar archivo JSON</h3>
+            <p class="texto-suave">Carga un archivo <code>.json</code> exportado previamente para añadir sus preguntas a tu banco.</p>
+            <input type="file" id="archivo-importar-json" accept=".json,application/json" class="campo">
+          </div>
+        </div>
+
+        <div class="tarjeta-importar separador">
+          <h3>⚡ Carga rápida por texto</h3>
+          <p class="texto-suave">
+            Escribe o pega preguntas con el formato: <code>Categoría | Pregunta | Respuesta1:35, Respuesta2:25, Respuesta3:20, Respuesta4:20</code> (una pregunta por línea).
+          </p>
+          <textarea id="texto-carga-rapida" class="campo" rows="5" placeholder="Fiesta | Menciona algo que no puede faltar en una posada | Piñata:35, Ponche:25, Luces de bengala:20, Aguinaldos:12, Música:8"></textarea>
+          <div class="fila">
+            <button class="boton" data-accion="importarTextoRapido">Importar preguntas desde texto</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="js/datos/preguntas.js"></script>
+  <script src="js/nucleo/config.js"></script>
+  <script src="js/nucleo/utilidades.js"></script>
+  <script src="js/nucleo/motor.js"></script>
+  <script src="js/nucleo/sincronizacion.js"></script>
+  <script src="js/nucleo/sonido.js"></script>
+  <script src="js/presentador/vistas.js"></script>
+  <script src="js/presentador/presentador.js"></script>
+</body>
+</html>

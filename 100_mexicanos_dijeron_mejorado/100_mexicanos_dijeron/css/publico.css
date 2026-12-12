@@ -1,0 +1,617 @@
+/* ==========================================================================
+   Pantalla pública — Estilo Estudio de Televisión con Tablero LED 3D
+   ========================================================================== */
+
+html {
+  font-size: clamp(11px, min(2.05vh, 1.22vw), 30px);
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+  cursor: default;
+}
+
+.escenario {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: min(96vw, 108rem);
+  margin: 0 auto;
+  padding: 0.9rem 0 0.5rem;
+  min-height: 0;
+}
+
+.escenario.sacudida {
+  animation: sacudida 0.48s ease;
+}
+
+.vista {
+  display: none;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  gap: 0.75rem;
+}
+
+.vista.activa {
+  display: flex;
+  animation: aparecer 0.35s ease;
+}
+
+/* ---------- Título ---------- */
+
+.titulo {
+  text-align: center;
+  font-size: 3.4rem;
+  line-height: 0.98;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  text-shadow: 0 5px 0 #072959, 0 0 32px #2ebcff;
+}
+
+.titulo span {
+  display: block;
+  color: var(--dorado);
+  text-shadow: 0 5px 0 #6e4100, 0 0 32px #ffbe2e;
+}
+
+/* ---------- Espera y fin ---------- */
+
+.vista--centrada {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.espera__marco {
+  padding: 2.5rem 3.5rem;
+  border-radius: 2rem;
+  border: 3px solid var(--dorado-borde);
+  background: linear-gradient(155deg, #103263dd, #061530ee);
+  box-shadow: 0 24px 80px #000a, 0 0 60px #2ebcff22;
+}
+
+.espera__subtitulo {
+  color: var(--dorado);
+  font-size: 0.95rem;
+  font-weight: 900;
+  letter-spacing: 0.2em;
+  margin-bottom: 0.8rem;
+}
+
+.espera__pulso {
+  width: 6rem;
+  height: 0.3rem;
+  margin: 1.4rem auto;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--cian), var(--dorado), var(--rojo));
+}
+
+.espera__texto {
+  margin: 0;
+  color: var(--cian);
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.ganador {
+  color: var(--dorado);
+  font-size: 4.8rem;
+  font-weight: 900;
+  line-height: 1.05;
+  text-shadow: 0 6px 0 #6e4100, 0 0 45px #ffb51eaa;
+}
+
+.resultado {
+  display: flex;
+  gap: 2.5rem;
+  margin-top: 1.5rem;
+}
+
+.resultado__tarjeta {
+  min-width: 16rem;
+  padding: 1.2rem 2rem;
+  border-radius: 1.2rem;
+  border: 2px solid #ffffff26;
+  background: #071c3be6;
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.resultado__tarjeta--azul { border-top: 0.45rem solid var(--azul); }
+.resultado__tarjeta--rojo { border-top: 0.45rem solid var(--rojo); }
+
+.resultado__tarjeta strong {
+  display: block;
+  margin-top: 0.3rem;
+  color: var(--dorado);
+  font-size: 3.4rem;
+}
+
+.resultado__final {
+  margin-top: 1.2rem;
+  color: var(--cian);
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+
+/* ---------- Barra superior de ronda ---------- */
+
+.barra-ronda {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+}
+
+.etiqueta-ronda {
+  padding: 0.28rem 1.1rem;
+  border-radius: 999px;
+  border: 1px solid var(--dorado-borde);
+  background: #ffd4471a;
+  color: var(--dorado);
+  font-size: 1rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.categoria-ronda {
+  padding: 0.28rem 1rem;
+  border-radius: 999px;
+  background: #38dcff1c;
+  color: var(--cian);
+  font-size: 0.92rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ---------- Marcador ---------- */
+
+.marcador {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 1rem;
+  align-items: stretch;
+}
+
+.equipo {
+  position: relative;
+  padding: 0.55rem 1rem;
+  text-align: center;
+  border: 3px solid #54bdff44;
+  border-radius: var(--radio);
+  background: linear-gradient(155deg, #0c2f5c, #051329);
+  transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+}
+
+.equipo--azul { border-top: 0.42rem solid var(--azul); }
+.equipo--rojo { border-top: 0.42rem solid var(--rojo); }
+
+.equipo__insignia {
+  position: absolute;
+  top: -0.65rem;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.1rem 0.7rem;
+  border-radius: 999px;
+  background: var(--dorado);
+  color: #06152d;
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.equipo.tiene-turno {
+  border-color: var(--dorado);
+  transform: scale(1.03);
+  animation: latido 1.4s infinite;
+}
+
+.equipo.tiene-turno .equipo__insignia {
+  opacity: 1;
+}
+
+.equipo.roba {
+  border-color: var(--rojo);
+  box-shadow: 0 0 30px #ff4d6788;
+}
+
+.equipo.roba .equipo__insignia {
+  opacity: 1;
+  background: var(--rojo);
+  color: #fff;
+}
+
+.equipo__nombre {
+  font-size: 1.35rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.equipo__puntos {
+  color: var(--dorado);
+  font-size: 3.3rem;
+  font-weight: 900;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 3px 0 #593500;
+}
+
+.banco {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 12.5rem;
+  padding: 0.45rem 1.4rem;
+  border: 3px solid var(--dorado);
+  border-radius: var(--radio);
+  background: radial-gradient(circle at 50% 0%, #154282, #071b3b);
+  box-shadow: 0 0 28px #ffd44733, inset 0 0 18px #0006;
+}
+
+.banco__etiqueta {
+  color: var(--cian);
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+}
+
+.banco__valor {
+  color: var(--dorado);
+  font-size: 3.4rem;
+  font-weight: 900;
+  line-height: 1.02;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 3px 0 #593500;
+}
+
+/* ---------- Pregunta y Tablero LED 3D ---------- */
+
+.pregunta {
+  padding: 0.8rem 1.4rem;
+  text-align: center;
+  font-size: 1.85rem;
+  font-weight: 900;
+  line-height: 1.2;
+  border: 2px solid #64d4ff;
+  border-radius: 16px;
+  background: linear-gradient(100deg, #0d4e94, #082145);
+  box-shadow: 0 0 30px #0a9cff44, inset 0 1px #ffffff33;
+}
+
+.tablero-marco {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  padding: 0.7rem;
+  border-radius: 20px;
+  border: 3px solid var(--dorado-borde);
+  background: linear-gradient(180deg, #071936, #030b1c);
+  box-shadow: 0 16px 50px #000a, inset 0 0 24px #0009;
+}
+
+.respuestas {
+  display: grid;
+  flex: 1;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(3, 1fr);
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem 0.9rem;
+  min-height: 0;
+  perspective: 1100px;
+}
+
+/* Tarjeta 3D Flip */
+.respuesta {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+  border-radius: 12px;
+}
+
+.respuesta.revelada {
+  transform: rotateX(180deg);
+}
+
+.respuesta__cara {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  display: flex;
+  align-items: center;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* Cara oculta (número dorado estilo medallón) */
+.respuesta__frente {
+  justify-content: center;
+  border: 2px solid #4ba8ff66;
+  background:
+    radial-gradient(circle at 50% 50%, #144d8f 0%, #08234a 75%);
+  box-shadow: inset 0 2px #ffffff22;
+}
+
+.respuesta__medallon {
+  width: 3.1rem;
+  height: 3.1rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 2px solid var(--dorado);
+  background: linear-gradient(145deg, #0b2d5c, #041126);
+  color: var(--dorado);
+  font-size: 1.7rem;
+  font-weight: 900;
+  box-shadow: 0 0 16px #ffd44744;
+}
+
+/* Cara revelada */
+.respuesta__dorso {
+  transform: rotateX(180deg);
+  border: 2px solid var(--dorado);
+  background: linear-gradient(95deg, #1672c4 0%, #0b3366 78%, #071e3f 100%);
+  box-shadow: 0 0 22px #ffd44744, inset 0 1px #ffffff44;
+}
+
+.respuesta__numero {
+  width: 3.1rem;
+  text-align: center;
+  color: var(--dorado);
+  font-size: 1.5rem;
+  font-weight: 900;
+  opacity: 0.9;
+}
+
+.respuesta__texto {
+  flex: 1;
+  padding: 0 0.5rem;
+  font-size: 1.55rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.respuesta__puntos {
+  display: grid;
+  place-items: center;
+  width: 4.5rem;
+  height: 100%;
+  border-left: 2px solid var(--dorado-borde);
+  background: linear-gradient(180deg, #ffd447, #e09600);
+  color: #06152d;
+  font-size: 1.9rem;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Errores y mensaje ---------- */
+
+.pie-ronda {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.errores {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.error {
+  width: 2.8rem;
+  height: 2.8rem;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  border: 2px solid #ffffff1a;
+  background: #06152d;
+  color: #ffffff20;
+  font-size: 2rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.error.activo {
+  border-color: var(--rojo);
+  background: #3b0812;
+  color: var(--rojo);
+  text-shadow: 0 0 18px #ff304b;
+  box-shadow: 0 0 20px #ff304b66;
+}
+
+.mensaje {
+  min-height: 1.7rem;
+  text-align: center;
+  color: var(--cian);
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+/* ---------- Destello de error a pantalla completa ---------- */
+
+.destello-error {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 1.8rem;
+  color: var(--rojo);
+  font-size: 20rem;
+  font-weight: 900;
+  line-height: 1;
+  text-shadow: 0 8px 0 #590310, 0 0 70px #ff304b;
+  background: radial-gradient(circle, #38050fcc, #020817e6);
+  pointer-events: none;
+}
+
+.destello-error.visible {
+  display: flex;
+  animation: aparecer 0.25s ease;
+}
+
+/* ---------- Ronda final ---------- */
+
+.final__cabecera {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.cronometro {
+  padding: 0.35rem 1.4rem;
+  border-radius: 16px;
+  border: 2px solid var(--dorado-borde);
+  background: #06152d;
+  color: var(--dorado);
+  font-size: 4.2rem;
+  font-weight: 900;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.cronometro.urgente {
+  border-color: var(--rojo);
+  color: var(--rojo);
+  animation: latido 0.6s infinite;
+}
+
+.final__marcador {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.45rem 1.5rem;
+  border-radius: 16px;
+  border: 2px solid var(--cian);
+  background: #06152d;
+}
+
+.final__marcador-etiqueta {
+  color: var(--cian);
+  font-size: 0.75rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+}
+
+.final__marcador-valor {
+  color: var(--dorado);
+  font-size: 3.2rem;
+  font-weight: 900;
+  line-height: 1.05;
+}
+
+.final__lista {
+  display: grid;
+  flex: 1;
+  grid-template-rows: repeat(5, 1fr);
+  gap: 0.55rem;
+  min-height: 0;
+}
+
+.final__fila {
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  border: 2px solid #5fbfff44;
+  border-radius: 12px;
+  background: #071c3b;
+  opacity: 0.55;
+  transition: all 0.25s;
+}
+
+.final__fila.actual {
+  opacity: 1;
+  border-color: var(--dorado);
+  box-shadow: 0 0 20px #ffd44744;
+}
+
+.final__fila.respondida {
+  opacity: 1;
+  border-color: var(--dorado);
+  background: linear-gradient(95deg, #1672c4, #0a2c58);
+}
+
+.final__fila.fallida .respuesta__puntos {
+  background: var(--rojo);
+  color: #fff;
+}
+
+/* ---------- Avisos ---------- */
+
+.activar-sonido {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 30%, #0d2b57f5, #020817fa);
+}
+
+.activar-sonido__caja {
+  text-align: center;
+  padding: 2.5rem 3rem;
+  border-radius: 24px;
+  border: 2px solid var(--dorado-borde);
+  background: #06152d;
+  box-shadow: 0 24px 80px #000c;
+}
+
+.activar-sonido__logo {
+  font-size: 2.4rem;
+  font-weight: 900;
+  margin-bottom: 0.8rem;
+}
+
+.activar-sonido__logo span {
+  color: var(--dorado);
+}
+
+.activar-sonido p {
+  color: var(--texto-suave);
+  font-size: 1.1rem;
+  margin-bottom: 1.6rem;
+}
+
+.activar-sonido button {
+  padding: 1.1rem 2.2rem;
+  font-size: 1.35rem;
+}
+
+.sugerencia {
+  position: relative;
+  z-index: 1;
+  margin: 0.2rem 0 0.4rem;
+  text-align: center;
+  color: #8da9c9;
+  font-size: 0.72rem;
+}
+
+.confeti {
+  position: fixed;
+  top: -20px;
+  z-index: 35;
+  width: 10px;
+  height: 18px;
+  border-radius: 2px;
+  animation: caer 3.2s linear forwards;
+}

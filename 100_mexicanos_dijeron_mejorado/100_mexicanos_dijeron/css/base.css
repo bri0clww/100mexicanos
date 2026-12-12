@@ -1,0 +1,221 @@
+/* ==========================================================================
+   Base compartida: variables de estudio de TV, reinicio, botones, campos y modales
+   ========================================================================== */
+
+:root {
+  --fondo-oscuro: #030816;
+  --fondo-medio: #08193a;
+  --fondo-claro: #154687;
+  --panel-claro: #103263;
+  --panel-oscuro: #061530;
+  --campo: #051229;
+
+  --dorado: #ffd447;
+  --dorado-intenso: #ffaa00;
+  --dorado-borde: #ffd44777;
+  --cian: #38dcff;
+  --azul: #28a9ff;
+  --rojo: #ff4d67;
+  --verde: #36e88a;
+  --texto: #f7fbff;
+  --texto-suave: #b4cae6;
+
+  --borde: #4abaff4d;
+  --radio: 16px;
+  --fuente: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: var(--texto);
+  font-family: var(--fuente);
+  background:
+    radial-gradient(circle at 50% -10%, #246bc4 0%, transparent 55%),
+    radial-gradient(ellipse at 50% 100%, #09214d 0%, var(--fondo-oscuro) 75%);
+}
+
+/* Haces de luz del estudio */
+.focos {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    conic-gradient(from 155deg at 15% -5%, transparent 0deg, #36d8ff12 12deg, transparent 24deg),
+    conic-gradient(from 185deg at 85% -5%, transparent 0deg, #ffd44712 12deg, transparent 24deg);
+  animation: moverFocos 9s ease-in-out infinite alternate;
+}
+
+/* Destellos diagonales sutiles */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: repeating-linear-gradient(115deg, transparent 0 90px, #3ebaff09 92px 94px);
+  animation: destellos 14s linear infinite;
+}
+
+h1, h2, h3 {
+  margin: 0;
+}
+
+h2 {
+  color: var(--dorado);
+}
+
+/* ---------- Superficies ---------- */
+
+.panel {
+  position: relative;
+  z-index: 1;
+  padding: 20px;
+  border: 1px solid var(--borde);
+  border-radius: 20px;
+  background: linear-gradient(155deg, #113566ee, #061632f5);
+  box-shadow: 0 18px 50px #0008, inset 0 1px #ffffff1c;
+}
+
+.texto-suave {
+  color: var(--texto-suave);
+}
+
+.etiqueta {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--texto-suave);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+/* ---------- Botones ---------- */
+
+.boton {
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 12px;
+  color: #06152d;
+  font: inherit;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  background: linear-gradient(135deg, #ffe584, #ffae19);
+  box-shadow: 0 4px 0 #9e6200, 0 8px 20px #0005;
+  transition: transform 0.14s, filter 0.14s, box-shadow 0.14s;
+}
+
+.boton:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.07);
+}
+
+.boton:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #9e6200;
+}
+
+.boton:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+.boton:focus-visible,
+.campo:focus-visible {
+  outline: 3px solid var(--cian);
+  outline-offset: 2px;
+}
+
+.boton--azul {
+  color: #02142b;
+  background: linear-gradient(135deg, #6be1ff, #1b8dff);
+  box-shadow: 0 4px 0 #074fa1, 0 8px 20px #0005;
+}
+
+.boton--rojo {
+  color: #fff5f7;
+  background: linear-gradient(135deg, #ff6b81, #e01e3c);
+  box-shadow: 0 4px 0 #8a0d22, 0 8px 20px #0005;
+}
+
+.boton--tenue {
+  color: var(--texto);
+  border: 1px solid #ffffff30;
+  background: #ffffff14;
+  box-shadow: none;
+}
+
+.boton--chico {
+  padding: 8px 12px;
+  font-size: 0.82rem;
+  box-shadow: none;
+}
+
+/* ---------- Campos ---------- */
+
+.campo {
+  width: 100%;
+  margin: 4px 0 10px;
+  padding: 10px 12px;
+  border: 1px solid #6ebeff55;
+  border-radius: 10px;
+  color: var(--texto);
+  font: inherit;
+  background: var(--campo);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.campo:focus {
+  border-color: var(--cian);
+  box-shadow: 0 0 0 3px #38dcff22;
+}
+
+/* ---------- Animaciones ---------- */
+
+@keyframes destellos {
+  to { background-position: 500px 0; }
+}
+
+@keyframes moverFocos {
+  0%   { transform: rotate(-2deg) scale(1.03); }
+  100% { transform: rotate(2deg) scale(1.03); }
+}
+
+@keyframes latido {
+  50% { box-shadow: 0 0 28px #ffd44788, 0 0 60px #ffaa0044; }
+}
+
+@keyframes aparecer {
+  0%   { transform: scale(0.75); opacity: 0; }
+  70%  { transform: scale(1.05); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes sacudida {
+  0%, 100% { transform: translateX(0); }
+  15%, 55%, 85% { transform: translateX(-12px); }
+  35%, 70% { transform: translateX(12px); }
+}
+
+@keyframes caer {
+  to { transform: translateY(112vh) rotate(720deg); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>100 Mexicanos Dijeron — Edición Estudio TV</title>
+  <link rel="stylesheet" href="css/base.css">
+  <style>
+    .inicio {
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      padding: 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .inicio__caja {
+      width: min(680px, 100%);
+      text-align: center;
+      padding: 36px 32px;
+      border: 2px solid var(--dorado-borde);
+      box-shadow: 0 24px 70px #000b, 0 0 45px #ffb51e22, inset 0 1px #ffffff26;
+    }
+
+    .inicio__insignia {
+      display: inline-block;
+      padding: 5px 14px;
+      margin-bottom: 14px;
+      border-radius: 999px;
+      border: 1px solid var(--dorado-borde);
+      background: #ffb51e18;
+      color: var(--dorado);
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .inicio h1 {
+      font-size: clamp(2.3rem, 7vw, 4rem);
+      line-height: 0.96;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: -0.03em;
+      text-shadow: 0 5px 0 #072959, 0 0 32px #2ebcffaa;
+    }
+
+    .inicio h1 span {
+      display: block;
+      color: var(--dorado);
+      text-shadow: 0 5px 0 #6e4100, 0 0 32px #ffbe2e99;
+    }
+
+    .inicio p {
+      margin: 16px auto 28px;
+      max-width: 50ch;
+      line-height: 1.5;
+    }
+
+    .inicio__botones {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .inicio__botones a {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 20px 16px;
+      font-size: 1.1rem;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .inicio__botones a.boton--ancho {
+      grid-column: 1 / -1;
+    }
+
+    .inicio small {
+      display: block;
+      margin-top: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      opacity: 0.85;
+    }
+
+    .inicio__pie {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid #ffffff1a;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      font-size: 0.82rem;
+      color: var(--texto-suave);
+    }
+
+    @media (max-width: 560px) {
+      .inicio__botones {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="focos" aria-hidden="true"></div>
+
+  <main class="inicio">
+    <div class="panel inicio__caja">
+      <div class="inicio__insignia">★ Edición Estudio de Televisión ★</div>
+      <h1>100 <span>Mexicanos</span> Dijeron</h1>
+      <p class="texto-suave">
+        Abre el <strong>Panel del presentador</strong> en tu computadora para controlar el juego y editar tus preguntas, y abre la <strong>Pantalla pública</strong> en el proyector o segunda ventana.
+      </p>
+
+      <div class="inicio__botones">
+        <a class="boton boton--azul" href="presentador.html">
+          🎙️ Panel del presentador
+          <small>Controla turnos, respuestas, audio y puntos</small>
+        </a>
+        <a class="boton" href="publico.html" target="_blank" rel="noopener">
+          📺 Pantalla pública
+          <small>Tablero LED 3D para jugadores y público</small>
+        </a>
+        <a class="boton boton--tenue boton--ancho" href="presentador.html#banco">
+          📚 Gestionar banco de preguntas y respuestas
+          <small>Crea, edita, importa o exporta tus propias preguntas</small>
+        </a>
+      </div>
+
+      <div class="inicio__pie">
+        <span>⚡ Sincronización instantánea</span>
+        <span>🔊 Audio de estudio sintetizado</span>
+        <span>💾 Banco personalizable</span>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
